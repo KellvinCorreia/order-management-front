@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Gestão - Alpha EdTech</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="background-overlay"></div>
+
+  <main class="glass-container">
+    <header>
+      <h1>Painel de Gestão API</h1>
+      <p>Gerenciamento de Produtos e Pedidos</p>
+    </header>
+
+    <section class="panel-section">
+      <h2>🛍️ Produtos</h2>
+      <div class="form-group glass-card">
+        <h3>Gerenciar Produto</h3>
+        <input type="hidden" id="prodId">
+        <label for="prodName" class="sr-only">Nome do Produto</label>
+        <input type="text" id="prodName" placeholder="Nome do Produto">
+        <label for="prodValue" class="sr-only">Valor do Produto</label>
+        <input type="number" id="prodValue" placeholder="Valor (R$)" step="0.01">
+        <button id="btnSaveProd" onclick="saveProduct()">Salvar Produto</button>
+        <button id="btnCancelProd" onclick="cancelEditProd()" class="btn-cancel hidden">Cancelar</button>
+      </div>
+
+      <div class="list-container glass-card">
+        <h3>Lista de Produtos</h3>
+        <button class="refresh-btn" onclick="loadProducts()">🔄 Atualizar</button>
+        <div id="productList" class="data-list" role="list"></div>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h2>👥 Clientes</h2>
+      <div class="form-group glass-card">
+        <h3>Gerenciar Cliente</h3>
+        <input type="hidden" id="custId">
+        <label for="custName" class="sr-only">Nome do Cliente</label>
+        <input type="text" id="custName" placeholder="Nome do Cliente">
+        <label for="custEmail" class="sr-only">E-mail</label>
+        <input type="email" id="custEmail" placeholder="E-mail">
+        <button id="btnSaveCust" onclick="saveCustomer()">Salvar Cliente</button>
+        <button id="btnCancelCust" onclick="cancelEditCustomer()" class="btn-cancel hidden">Cancelar</button>
+      </div>
+
+      <div class="list-container glass-card">
+        <h3>Lista de Clientes</h3>
+        <button class="refresh-btn" onclick="loadCustomers()">🔄 Atualizar</button>
+        <div id="customerList" class="data-list" role="list"></div>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h2>📦 Pedidos</h2>
+      <div class="form-group glass-card">
+        <h3>Gerenciar Pedido</h3>
+        <p class="hint">ID do cliente, ID do produto e quantidade são necessários.</p>
+        <input type="hidden" id="orderId">
+        <label for="orderCustId" class="sr-only">ID do Cliente</label>
+        <input type="number" id="orderCustId" placeholder="ID do Cliente">
+        <label for="orderProdId" class="sr-only">ID do Produto</label>
+        <input type="number" id="orderProdId" placeholder="ID do Produto">
+        <label for="orderQuantity" class="sr-only">Quantidade</label>
+        <input type="number" id="orderQuantity" placeholder="Quantidade">
+        <button id="btnSaveOrder" onclick="saveOrder()">Salvar Pedido</button>
+        <button id="btnCancelOrder" onclick="cancelEditOrder()" class="btn-cancel hidden">Cancelar</button>
+      </div>
+
+      <div class="list-container glass-card">
+        <h3>Lista de Pedidos</h3>
+        <div class="search-bar">
+          <input type="number" id="searchOrderProd" placeholder="Filtrar por ID Produto">
+          <input type="number" id="searchOrderCust" placeholder="Filtrar por ID Cliente">
+          <button onclick="loadOrders()">🔎 Buscar</button>
+        </div>
+        <button class="refresh-btn" onclick="loadOrders()">🔄 Atualizar Lista</button>
+        <div id="orderList" class="data-list" role="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>

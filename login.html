@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Sistema</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #121212;
+      /* Fallback */
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 2.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .login-card h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #00ff88;
+      font-weight: 300;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.4);
+      color: #fff;
+      box-sizing: border-box;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #00ff88;
+      box-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      background: linear-gradient(45deg, #00ff88, #00cc6a);
+      color: #121212;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+    }
+
+    .error-msg {
+      color: #ff5555;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <h2>Acesso ao Sistema</h2>
+    <div class="form-group">
+      <input type="text" id="username" placeholder="Usuário" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <input type="password" id="password" placeholder="Senha">
+    </div>
+    <button onclick="performLogin()">ENTRAR</button>
+    <div id="errorDisplay" class="error-msg"></div>
+  </div>
+
+  <script src="assets/js/login.js"></script>
+</body>
+
+</html>
