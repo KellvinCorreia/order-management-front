@@ -13,21 +13,30 @@
 
   <main class="glass-container">
     <header>
+      <div id="userParams" class="user-header hidden">
+        <span id="userNameDisplay">Olá, Usuário</span>
+        <button id="btnLogout" class="btn-logout" onclick="logout()">Sair</button>
+      </div>
       <h1>Painel de Gestão API</h1>
       <p>Gerenciamento de Produtos e Pedidos</p>
     </header>
 
     <section class="panel-section">
       <h2>🛍️ Produtos</h2>
-      <div class="form-group glass-card">
-        <h3>Gerenciar Produto</h3>
-        <input type="hidden" id="prodId">
-        <label for="prodName" class="sr-only">Nome do Produto</label>
-        <input type="text" id="prodName" placeholder="Nome do Produto">
-        <label for="prodValue" class="sr-only">Valor do Produto</label>
-        <input type="number" id="prodValue" placeholder="Valor (R$)" step="0.01">
-        <button id="btnSaveProd" onclick="saveProduct()">Salvar Produto</button>
-        <button id="btnCancelProd" onclick="cancelEditProd()" class="btn-cancel hidden">Cancelar</button>
+      <div class="glass-card">
+        <h3>Gerenciar Produto</h3> <!-- Moved Title Up -->
+        <div class="form-group">
+          <input type="hidden" id="prodId">
+          <label for="prodName" class="sr-only">Nome do Produto</label>
+          <input type="text" id="prodName" placeholder="Nome do Produto">
+          <label for="prodValue" class="sr-only">Valor do Produto</label>
+          <input type="number" id="prodValue" placeholder="Valor (R$)" step="0.01">
+          <div class="action-buttons" style="margin-top: 10px; width: 100%;">
+            <button id="btnSaveProd" onclick="saveProduct()" style="flex: 1;">Salvar Produto</button>
+            <button id="btnCancelProd" onclick="cancelEditProd()" class="btn-cancel hidden"
+              style="flex: 1;">Cancelar</button>
+          </div>
+        </div>
       </div>
 
       <div class="list-container glass-card">
@@ -39,15 +48,20 @@
 
     <section class="panel-section">
       <h2>👥 Clientes</h2>
-      <div class="form-group glass-card">
+      <div class="glass-card">
         <h3>Gerenciar Cliente</h3>
-        <input type="hidden" id="custId">
-        <label for="custName" class="sr-only">Nome do Cliente</label>
-        <input type="text" id="custName" placeholder="Nome do Cliente">
-        <label for="custEmail" class="sr-only">E-mail</label>
-        <input type="email" id="custEmail" placeholder="E-mail">
-        <button id="btnSaveCust" onclick="saveCustomer()">Salvar Cliente</button>
-        <button id="btnCancelCust" onclick="cancelEditCustomer()" class="btn-cancel hidden">Cancelar</button>
+        <div class="form-group">
+          <input type="hidden" id="custId">
+          <label for="custName" class="sr-only">Nome do Cliente</label>
+          <input type="text" id="custName" placeholder="Nome do Cliente">
+          <label for="custEmail" class="sr-only">E-mail</label>
+          <input type="email" id="custEmail" placeholder="E-mail">
+          <div class="action-buttons" style="margin-top: 10px; width: 100%;">
+            <button id="btnSaveCust" onclick="saveCustomer()" style="flex: 1;">Salvar Cliente</button>
+            <button id="btnCancelCust" onclick="cancelEditCustomer()" class="btn-cancel hidden"
+              style="flex: 1;">Cancelar</button>
+          </div>
+        </div>
       </div>
 
       <div class="list-container glass-card">
