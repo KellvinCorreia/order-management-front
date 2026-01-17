@@ -10,6 +10,59 @@ window.fetch = async function (...args) {
   return response;
 };
 
+// --- Toast Helper (Feedback UI) ---
+function showToast(message, isError = false) {
+  // Cria elemento se não existir
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.style.borderColor = isError
+    ? 'var(--danger-color)'
+    : 'var(--primary-color)';
+  toast.className = 'toast show';
+
+  setTimeout(function () {
+    toast.className = toast.className.replace('show', '');
+  }, 3000);
+}
+
+// --- User Profile & Logout ---
+
+async function loadProfile() {
+  try {
+    const response = await fetch(`${API_URL}/login`);
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.profile;
+      document.getElementById(
+        'userNameDisplay'
+      ).textContent = `Olá, ${user.user}`;
+      document.getElementById('userParams').classList.remove('hidden');
+    }
+  } catch (error) {
+    console.error('Erro ao carregar perfil:', error);
+  }
+}
+
+async function logout() {
+  try {
+    await fetch(`${API_URL}/logout`, { method: 'POST' });
+    window.location.href = '/login.html';
+  } catch (error) {
+    console.error('Erro ao fazer logout:', error);
+    window.location.href = '/login.html';
+  }
+}
+
+// Inicialização
+loadProfile();
+
 // --- Products ---
 
 async function loadProducts() {
@@ -38,6 +91,7 @@ async function loadProducts() {
       span.append(document.createTextNode(` - ${p.name} (R$ ${p.value})`));
 
       const btnContainer = document.createElement('div');
+      btnContainer.className = 'action-buttons'; // Novo container CSS
 
       const btnEdit = document.createElement('button');
       btnEdit.className = 'btn-edit';
@@ -73,7 +127,7 @@ async function saveProduct() {
 
   // Validação Básica
   if (!name || isNaN(value)) {
-    alert('Preencha nome e valor corretamente.');
+    showToast('Preencha nome e valor corretamente.', true);
     return;
   }
 
@@ -90,12 +144,13 @@ async function saveProduct() {
     if (response.ok) {
       cancelEditProd(); // Reseta o formulário
       loadProducts();
+      showToast('Produto salvo com sucesso!');
     } else {
-      alert('Erro ao salvar produto.');
+      showToast('Erro ao salvar produto.', true);
     }
   } catch (error) {
     console.error(error);
-    alert('Erro de conexão.');
+    showToast('Erro de conexão.', true);
   }
 }
 
@@ -155,6 +210,7 @@ async function loadCustomers() {
       span.append(document.createTextNode(` - ${c.name} (${c.email})`));
 
       const btnContainer = document.createElement('div');
+      btnContainer.className = 'action-buttons';
 
       const btnEdit = document.createElement('button');
       btnEdit.className = 'btn-edit';
@@ -185,7 +241,7 @@ async function saveCustomer() {
   const email = document.getElementById('custEmail').value;
 
   if (!name || !email) {
-    alert('Preencha nome e email.');
+    showToast('Preencha nome e email.', true);
     return;
   }
 
@@ -202,13 +258,14 @@ async function saveCustomer() {
     if (response.ok) {
       cancelEditCustomer();
       loadCustomers();
+      showToast('Cliente salvo com sucesso!');
     } else {
       const err = await response.json();
-      alert('Erro: ' + (err.error || 'Falha ao salvar'));
+      showToast('Erro: ' + (err.error || 'Falha ao salvar'), true);
     }
   } catch (error) {
     console.error(error);
-    alert('Erro de conexão.');
+    showToast('Erro de conexão.', true);
   }
 }
 
@@ -288,6 +345,7 @@ async function loadOrders() {
       );
 
       const btnContainer = document.createElement('div');
+      btnContainer.className = 'action-buttons';
 
       const btnEdit = document.createElement('button');
       btnEdit.className = 'btn-edit';
@@ -325,7 +383,7 @@ async function saveOrder() {
   const quantity = parseInt(qtdInput.value);
 
   if (isNaN(customerId) || isNaN(prodId) || isNaN(quantity)) {
-    alert('Preencha ID cliente, ID produto e Quantidade.');
+    showToast('Preencha ID cliente, ID produto e Quantidade.', true);
     return;
   }
 
@@ -347,13 +405,14 @@ async function saveOrder() {
     if (response.ok) {
       cancelEditOrder();
       loadOrders();
+      showToast('Pedido salvo com sucesso!');
     } else {
       const err = await response.json();
-      alert('Erro: ' + (err.error || 'Falha desconhecida'));
+      showToast('Erro: ' + (err.error || 'Falha desconhecida'), true);
     }
   } catch (error) {
     console.error(error);
-    alert('Erro de conexão.');
+    showToast('Erro de conexão.', true);
   }
 }
 

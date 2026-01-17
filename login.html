@@ -31,8 +31,12 @@
     .login-card h2 {
       text-align: center;
       margin-bottom: 2rem;
-      color: #00ff88;
       font-weight: 300;
+      /* Gradient Text igual do Dashboard */
+      background: linear-gradient(90deg, #bb86fc, #03dac6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .form-group {
@@ -43,7 +47,7 @@
       width: 100%;
       padding: 12px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid var(--glass-border);
       background: rgba(0, 0, 0, 0.4);
       color: #fff;
       box-sizing: border-box;
@@ -52,8 +56,8 @@
     }
 
     .form-group input:focus {
-      border-color: #00ff88;
-      box-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
+      border-color: var(--primary-color);
+      box-shadow: 0 0 8px rgba(187, 134, 252, 0.2);
     }
 
     button {
@@ -61,8 +65,8 @@
       padding: 12px;
       border-radius: 6px;
       border: none;
-      background: linear-gradient(45deg, #00ff88, #00cc6a);
-      color: #121212;
+      background: var(--primary-color);
+      color: #000;
       font-weight: bold;
       cursor: pointer;
       transition: transform 0.2s;
@@ -70,7 +74,7 @@
 
     button:hover {
       transform: scale(1.02);
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+      box-shadow: 0 0 15px rgba(187, 134, 252, 0.4);
     }
 
     .error-msg {
